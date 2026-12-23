@@ -1,0 +1,2 @@
+# Vouchers can look like text to Git, and a change of line endings breaks a PDF.
+*.pdf binary

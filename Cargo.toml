@@ -1,0 +1,53 @@
+[package]
+name = "steam-voucher-helper"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Redeems Steam vouchers received as PDF files, such as those from BoursoBank The Corner"
+license = "MIT"
+publish = false
+default-run = "steam-voucher-helper"
+
+[features]
+default = ["gui"]
+gui = ["dep:eframe", "dep:rfd"]
+
+[[bin]]
+name = "steam-voucher-helper"
+path = "src/main.rs"
+required-features = ["gui"]
+
+[[bin]]
+name = "steam-voucher-helper-cli"
+path = "src/cli.rs"
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow"], optional = true }
+pdf-extract = "0.12"
+regex = "1"
+rfd = { version = "0.18", optional = true }
+sys-locale = "0.3"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_System_Com",
+    "Win32_System_Registry",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[target.'cfg(not(windows))'.dependencies]
+webbrowser = "1"
+
+[dev-dependencies]
+egui_kittest = { version = "0.38", default-features = false }
+
+[profile.release]
+# Keep unwinding (no `panic = "abort"`): a damaged PDF can make the PDF library
+# panic, and `reader` relies on catching it.
+lto = "thin"
+strip = true
+
+# Dependencies are slow without optimisation, and they rarely change.
+[profile.dev.package."*"]
+opt-level = 1

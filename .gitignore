@@ -1,0 +1,7 @@
+/target
+
+# Vouchers are worth money: never commit one, even used.
+*.pdf
+*.PDF
+# This one is made up.
+!/tests/data/example-vouchers.pdf
